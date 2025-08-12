@@ -1,0 +1,140 @@
+<div class="container mb-5" id="category_view">
+    <div class="row">
+        <div class="col-xl-3 col-lg-4 col-md-5">
+
+            <div class="sidebar-categories">
+                <% if (categorytitle === null){ %>
+                <div class="head">Browse Categories</div>
+                <% }else{ %>
+                <div class="head"><%= categorytitle %></div>
+                <% } %>
+                <ul class="main-categories">
+                    <li class="main-nav-list">
+                        <% if (parentid !== null) { %>
+                        <a href="/category?category=<%= parentid %>">
+                            Back
+                        </a>
+                        <% } %>
+                        <% for(let category of categories) {%>
+                        <a href="/category?category=<%= category.category_id %>">
+                            <span class="lnr lnr-arrow-right"></span>
+                            <%= category.title %>
+                        </a>
+                        <% } %>
+                    </li>
+                </ul>
+            </div>
+
+            <%# Sorting %>
+            <div class="sidebar-filter mt-50">
+                <div class="top-filter-head">Product Filters</div>
+                <div class="d-flex flex-wrap align-items-center align-content-center">
+                    <select style="display: none;">
+                        <option value="0">Price Ascending </option>
+                        <option value="0">Price Descending </option>
+                    </select>
+                    <div class="nice-select wide my-3" tabindex="0"><span class="current">Price Ascending</span>
+                        <ul class="list">
+                            <li class="option"
+                                v-on:click="products.sort((a,b) => (a.price > b.price) ? 1 : ((b.price > a.price) ? -1 : 0))"
+                                value="0">
+                                Price Ascending
+                            </li>
+                            <li class="option"
+                                v-on:click="products.sort((a,b) => (a.price > b.price) ? -1 : ((b.price > a.price) ? 1 : 0))"
+                                value="1">
+                                Price Descending
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <%# Price filter %>
+            <div class="sidebar-filter mt-50">
+                <div class="top-filter-head">Product Filters</div>
+                <div class="common-filter">
+                    <div class="head">Price</div>
+                    <div class="price-range-area">
+                        <div id="price-range"></div>
+                        <div class="value-wrapper d-flex">
+                            <div class="price">Price:</div>
+                            <span>LKR&nbsp;</span>
+                            <div id="lower-value"></div>
+                            <div class="to">to</div>
+                            <span>LKR&nbsp;</span>
+                            <div id="upper-value"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-9 col-lg-8 col-md-7">
+
+            <!-- Start Filter Bar -->
+            <div class="filter-bar text-center p-2">
+                <h3 class="p-2 text-white"><%= title %></h3>
+            </div>
+            <!-- End Filter Bar -->
+
+            <div class="tab-content">
+                <div v-for="number in [...Array(11).keys()]" :id="'pag' + number" role="tabpanel"
+                    :aria-labelledby="'pag' + number + '-tab'" class="tab-pane fade">
+
+                    <!-- Start Best Seller -->
+                    <section class="lattest-product-area pb-40 category-list">
+                        <div v-if="products.filter((v) => v.show).length === 0" class="p-5 m-5">
+                            <h4 class="text-center"> No results found</h4>
+                        </div>
+
+                        <div class="row">
+
+                            <!-- single product -->
+                            <div class="col-lg-4 col-md-6" v-for="(product, index) in products.filter((v) => v.show)"
+                                v-if="product.show && index < (number+1)*per_page && index  >= number*per_page">
+                                <div class="single-product">
+                                    <img style="height: 300px; object-fit: contain;" v-bind:src="product.image" alt="">
+                                    <div class="product-details">
+                                        <h6>{{product.title.length > 45 ? product.title.substring(0, 45) + '...' : product.title}}
+                                        </h6>
+                                        <h5 style="color: #243D76;">[LKR&nbsp;{{product.price}}]</h5>
+                                        <a :href="'/item/show/' + product.id"
+                                            class="genric-btn primary-border medium btn-block text-center">View</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- End Best Seller -->
+
+                </div>
+            </div>
+
+            <div class="filter-bar d-flex flex-wrap">
+                <div class="sorting mr-auto">
+                    <div class="nice-select" tabindex="0"><span class="current">Show {{per_page}}</span>
+                        <ul class="list">
+                            <li v-for="value_s in [9, 12, 24]" class="option" v-on:click="per_page = value_s"
+                                v-bind:data-value="value_s">
+                                Show {{value_s}}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pagination">
+                    <ul role="tablist" class="nav nav-tabs">
+                        <li v-for="number in [...Array(11).keys()]"
+                            v-if="products.filter((v) => v.show).length > number*per_page || number===0">
+                            <a :id="'pag' + number + '-tab'" data-toggle="tab" v-bind:href="'#pag' + number" role="tab"
+                                aria-controls="'pag' + number" aria-selected="false" class="px-2">
+                                {{number+1}}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

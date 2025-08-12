@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('common/head') %>
+
+<body>
+    <%- include('common/navbar',{userData}) %>
+    <%- include('common/banner', {title: 'Product Details', description: 'Product details of ' + name}) %>
+
+    <%- include ('partial/item', {
+        name: name,
+        description: description,
+        images: images ,
+        brand: brand,
+        weight: weight,
+        related: related,
+    }) %>
+
+    <%- include('common/footer') %>
+    <%- include('common/scripts') %>
+    <script>
+        let app = new Vue({
+            el: '#single_product',
+            data: {
+                current: 0,
+                variants: JSON.parse(`<%- JSON.stringify(variants) %>`),
+                variant_attributes: JSON.parse(`<%- JSON.stringify(variant_attributes) %>`),
+                selectedQuantity: 1
+            }
+        });
+    </script>
+</body>
+
+</html>

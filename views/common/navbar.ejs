@@ -1,0 +1,129 @@
+<style>
+    #loader {
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        position: fixed;
+        display: block;
+        background-color: #243C78;
+        z-index: 9999;
+        text-align: center;
+        pointer-events: none;
+    }
+
+    #loader.loaded {
+        visibility: hidden;
+        display: none;
+    }
+
+    #loader>.spinner-border,
+    #loader>.spinner-grow {
+        margin-top: 48vh;
+        margin-left: 48vw;
+    }
+</style>
+
+<div id="loader" class="d-flex content-justify-center">
+    <div class="spinner-border text-white" role="status">
+        <span class="sr-only">Loading...</span>
+    </div>
+</div>
+
+<header class="header_area sticky-header">
+    <div class="main_menu">
+        <nav class="navbar navbar-expand-lg navbar-light main_box">
+            <div class="container">
+                <!-- Brand and toggle get grouped for better mobile display -->
+                <a class="navbar-brand logo_h py-4" href="/">Neomerce</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+                    <ul class="nav navbar-nav menu_nav ml-auto">
+
+
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item submenu dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button"
+                                aria-haspopup="true" aria-expanded="false">Categories</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item"><a class="nav-link"
+                                        href="/category?category=760aa25b-f984-4a3d-9c5d-d1313f49fe08">
+                                        Electronics
+                                    </a>
+                                </li>
+                                <li class="nav-item"><a class="nav-link"
+                                        href="/category?category=e802a9e5-ba12-4ba1-8bb3-007bff45caf6">
+                                        Toys & Games
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <% if (userData.loggedIn) { %>
+                        <li class="nav-item submenu dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button"
+                                aria-haspopup="true" aria-expanded="false">Account</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item"><a class="nav-link" href="/user/profile">
+                                        Profile
+                                    </a>
+                                </li>
+                                <li class="nav-item"><a class="redirect-attrib nav-link" href="/user/logout">
+                                        Log out
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <%if(userData.userType === 'admin') {%>
+                        <li class="nav-item"><a class="nav-link" href="/admin">Admin Panel</a></li>
+                        <%}%>
+                        <%} else { %>
+                        <li class="nav-item"><a class="redirect-attrib nav-link" href="/user/login">Login</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="/user/register">Register</a></li>
+                        <% } %>
+
+                        <li class="nav-item"><a class="nav-link" href="/cart">My Cart
+                                <%if (userData.cartItems){%>
+                                <span class="badge badge-primary badge-pill">
+                                    <%=userData.cartItems%>
+                                </span>
+                                <%}%>
+                        </a>
+                        </li>
+                    </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                        <li class="nav-item">
+                            <button class="search"><span class="lnr lnr-magnifier" id="search"></span></button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div class="search_input" id="search_input_box">
+        <div class="container">
+            <form class="d-flex justify-content-between" action="/category" method="get">
+                <input type="text" class="form-control" id="search_input" placeholder="Search Here" name="query">
+                <button type="submit" class="btn"></button>
+                <span class="lnr lnr-cross" id="close_search" title="Close Search"></span>
+            </form>
+        </div>
+    </div>
+</header>
+
+<script>
+    for (let elem of document.getElementsByClassName('redirect-attrib')) {
+        elem.setAttribute('href', elem.getAttribute('href') + '?redirect=' + window.location.pathname + window.location.search);
+    }
+</script>
